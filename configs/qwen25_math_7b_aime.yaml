@@ -1,0 +1,52 @@
+# Training config for Qwen2.5-Math-7B on AIME 2024.
+#
+# AIME 2024 has only 30 problems; we therefore train for many epochs over
+# the same prompts and use a smaller learning rate. The point of this
+# config is NOT to be a state-of-the-art recipe but to give a clean
+# small-data signal where the V-GRPO mechanism (groups with very high
+# within-group reward dispersion) is most active.
+
+dataset: aime2024
+model: Qwen/Qwen2.5-Math-7B
+
+# Optimizer / schedule.
+lr: 5.0e-7
+weight_decay: 0.0
+warmup_ratio: 0.05
+lr_scheduler_type: cosine
+max_steps: 600
+per_device_batch: 1
+grad_accum: 4
+max_grad_norm: 1.0
+seed: 42
+
+# GRPO sampling. Larger n is preferable for AIME because the per-prompt
+# success probability is low under a 7B base policy.
+num_generations: 16
+max_prompt_length: 1024
+max_completion_length: 4096
+temperature: 1.0
+top_p: 1.0
+beta: 0.04
+
+# V-GRPO.
+ema_alpha: 0.1
+clip_c: 10.0
+task_tag_field: task
+per_level_tag: false
+
+# Reward.
+reward: em
+
+# Backend / precision.
+use_vllm: true
+vllm_gpu_memory_utilization: 0.6
+bf16: true
+fp16: false
+gradient_checkpointing: true
+
+# Logging / checkpointing.
+logging_steps: 5
+save_steps: 100
+save_total_limit: 3
+report_to: none

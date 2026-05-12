@@ -1,0 +1,52 @@
+# Default training config for Qwen2.5-Math-7B on the MATH dataset.
+# Used for both --method grpo (baseline) and --method vgrpo. Pass either of
+# the two as a CLI flag; everything else here is shared.
+#
+# Hardware target: 8x A100 80GB. Adjust grad-accum / per-device-batch on
+# smaller setups so the effective batch (per_device * accum * num_gpus) and
+# the implied number of prompts per optimizer step stay constant.
+
+dataset: math
+dataset_split: train
+model: Qwen/Qwen2.5-Math-7B
+
+# Optimizer / schedule.
+lr: 1.0e-6
+weight_decay: 0.0
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+max_steps: 1000
+per_device_batch: 1
+grad_accum: 8
+max_grad_norm: 1.0
+seed: 42
+
+# GRPO sampling.
+num_generations: 8
+max_prompt_length: 1024
+max_completion_length: 2048
+temperature: 1.0
+top_p: 1.0
+beta: 0.04
+
+# V-GRPO (ignored when --method grpo).
+ema_alpha: 0.1
+clip_c: 10.0
+task_tag_field: task
+per_level_tag: false
+
+# Reward.
+reward: em
+
+# Backend / precision.
+use_vllm: true
+vllm_gpu_memory_utilization: 0.6
+bf16: true
+fp16: false
+gradient_checkpointing: true
+
+# Logging / checkpointing.
+logging_steps: 10
+save_steps: 200
+save_total_limit: 3
+report_to: none

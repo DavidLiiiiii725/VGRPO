@@ -1,0 +1,51 @@
+# Training config that mirrors the paper's headline MATH experiment:
+# Qwen2-7B-Instruct + GRPO/V-GRPO on Hendrycks MATH train split.
+#
+# Use this config to reproduce Table 1. Run twice, once with --method grpo
+# and once with --method vgrpo, then evaluate both checkpoints on the MATH
+# test split with scripts/eval.py to obtain per-difficulty accuracy.
+
+dataset: math
+dataset_split: train
+model: Qwen/Qwen2-7B-Instruct
+
+# Optimizer / schedule.
+lr: 1.0e-6
+weight_decay: 0.0
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+max_steps: 1200
+per_device_batch: 1
+grad_accum: 8
+max_grad_norm: 1.0
+seed: 42
+
+# GRPO sampling.
+num_generations: 8
+max_prompt_length: 1024
+max_completion_length: 2048
+temperature: 1.0
+top_p: 1.0
+beta: 0.04
+
+# V-GRPO.
+ema_alpha: 0.1
+clip_c: 10.0
+task_tag_field: task
+per_level_tag: false
+
+# Reward.
+reward: em
+
+# Backend / precision.
+use_vllm: true
+vllm_gpu_memory_utilization: 0.6
+bf16: true
+fp16: false
+gradient_checkpointing: true
+
+# Logging / checkpointing.
+logging_steps: 10
+save_steps: 200
+save_total_limit: 3
+report_to: none

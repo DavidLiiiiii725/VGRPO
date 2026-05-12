@@ -1,0 +1,24 @@
+# Runtime dependencies for V-GRPO training and evaluation.
+#
+# Pinning policy: lower bounds only. Upper-bound only when an upstream
+# breaking change is known and unfixed.
+
+# Core RL training stack.
+torch>=2.1
+transformers>=4.45
+trl>=0.11
+accelerate>=0.34
+peft>=0.12
+datasets>=2.20
+
+# Generation backend (recommended; CPU-only installs can omit).
+vllm>=0.6.0
+
+# Misc.
+pyyaml>=6.0
+numpy>=1.24
+tqdm>=4.66
+
+# Optional: experiment tracking.
+# wandb>=0.17
+# tensorboard>=2.15

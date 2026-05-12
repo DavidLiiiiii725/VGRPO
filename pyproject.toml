@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vgrpo"
+version = "0.1.0"
+description = "Task-Global Variance Normalization for GRPO"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Anonymous" }]
+keywords = ["rlhf", "grpo", "llm", "reinforcement-learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.45",
+    "trl>=0.11",
+    "accelerate>=0.34",
+    "peft>=0.12",
+    "datasets>=2.20",
+    "pyyaml>=6.0",
+    "numpy>=1.24",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.6.0"]
+tracking = ["wandb>=0.17", "tensorboard>=2.15"]
+
+[tool.setuptools.packages.find]
+include = ["vgrpo*"]
+exclude = ["scripts*", "configs*", "experiments*"]
